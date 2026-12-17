@@ -1,13 +1,36 @@
-
-/* Estilo del encabezado del sistema */
 header {
-  background-color: #d9efff;
-  padding: 20px;
+  background-color: #d5ecfa;
+  color: #174b6b;
   text-align: center;
+  padding: 25px;
 }
 
-/* Estilo del título */
-h1 {
-  color: #174a70;
-  font-size: 26px;
+header h1 {
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: #174b6b;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background-color: #3178a3;
+}
+
+nav a.activo {
+  background-color: #d5ecfa;
+  color: #174b6b;
+  font-weight: bold;
 }

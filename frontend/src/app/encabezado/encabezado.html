@@ -1,3 +1,22 @@
 <header>
   <h1>Sistema de Reservas de Canchas</h1>
 </header>
+
+<nav>
+  <a routerLink="/"
+     routerLinkActive="activo"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Inicio
+  </a>
+
+  <a routerLink="/canchas"
+     routerLinkActive="activo"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Canchas
+  </a>
+
+  <a routerLink="/canchas/nuevo"
+     routerLinkActive="activo">
+    Registrar cancha
+  </a>
+</nav>
