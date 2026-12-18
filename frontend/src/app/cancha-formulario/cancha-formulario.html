@@ -1,1 +1,43 @@
-<p>cancha-formulario works!</p>
+<h1>Registrar cancha</h1>
+
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+  <div>
+    <label for="nombre">Nombre de la cancha</label>
+    <input id="nombre" type="text" formControlName="nombre">
+
+    @if (formulario.controls.nombre.touched &&
+         formulario.controls.nombre.invalid) {
+      <p class="error">El nombre es obligatorio.</p>
+    }
+  </div>
+
+  <div>
+    <label for="tipo">Tipo de cancha</label>
+    <select id="tipo" formControlName="tipo">
+      <option value="futbol">Fútbol</option>
+      <option value="tenis">Tenis</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="precio">Precio en colones</label>
+    <input id="precio" type="number" formControlName="precio">
+
+    @if (formulario.controls.precio.touched &&
+         formulario.controls.precio.invalid) {
+      <p class="error">El precio debe ser mayor que cero.</p>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="guardando()">
+    {{ guardando() ? 'Guardando...' : 'Guardar cancha' }}
+  </button>
+
+  <a routerLink="/canchas">Cancelar</a>
+
+</form>
