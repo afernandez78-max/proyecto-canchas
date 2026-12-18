@@ -1,1 +1,16 @@
-<p>cancha-detalle works!</p>
+<h1>Detalle de la cancha</h1>
+
+@if (cargando()) {
+  <p>Cargando información...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (cancha(); as datos) {
+  <div class="detalle">
+    <h2>{{ datos.nombre }}</h2>
+    <p><strong>Identificador:</strong> {{ datos.id }}</p>
+    <p><strong>Tipo:</strong> {{ datos.tipo }}</p>
+    <p><strong>Precio:</strong> ₡{{ datos.precio }}</p>
+  </div>
+}
+
+<a routerLink="/canchas">Volver al listado</a>

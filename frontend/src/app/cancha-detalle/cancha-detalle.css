@@ -1,0 +1,30 @@
+h1 {
+  color: #174a7e;
+}
+
+.detalle {
+  background-color: #f0f8ff;
+  border: 1px solid #90caf9;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  max-width: 500px;
+}
+
+h2 {
+  color: #174a7e;
+}
+
+a {
+  color: #1565c0;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: #c62828;
+}
