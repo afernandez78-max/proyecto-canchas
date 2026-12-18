@@ -1,20 +1,30 @@
 <section class="contenedor">
   <h1>Listado de canchas</h1>
 
-  <p>Total de canchas: {{ totalCanchas() }}</p>
-
-  @if (totalCanchas() > 0) {
-    <p>Seleccione una cancha para consultar su información.</p>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
   }
 
-  <div class="listado">
-    @for (cancha of canchas(); track cancha.id) {
-      <app-cancha-tarjeta
-        [cancha]="cancha"
-        (eliminar)="eliminarCancha($event)">
-      </app-cancha-tarjeta>
-    } @empty {
-      <p>No hay canchas registradas.</p>
+  @if (cargando()) {
+    <p>Cargando canchas...</p>
+  } @else {
+    <p>Total de canchas: {{ totalCanchas() }}</p>
+
+    @if (totalCanchas() > 0) {
+      <p>Seleccione una cancha para consultar su información.</p>
     }
-  </div>
+
+    <div class="listado">
+      @for (cancha of canchas(); track cancha.id) {
+        <app-cancha-tarjeta
+          [cancha]="cancha"
+          (eliminar)="eliminarCancha($event)">
+        </app-cancha-tarjeta>
+      } @empty {
+        @if (!error()) {
+          <p>No hay canchas registradas.</p>
+        }
+      }
+    </div>
+  }
 </section>

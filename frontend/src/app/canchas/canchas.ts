@@ -1,6 +1,7 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { Cancha } from '../models/Cancha';
 import { CanchaTarjeta } from '../cancha-tarjeta/cancha-tarjeta';
+import { Canchas as CanchasService } from '../services/canchas';
 
 @Component({
   selector: 'app-canchas',
@@ -8,18 +9,45 @@ import { CanchaTarjeta } from '../cancha-tarjeta/cancha-tarjeta';
   templateUrl: './canchas.html',
   styleUrl: './canchas.css',
 })
-export class Canchas {
-  canchas = signal<Cancha[]>([
-    { id: 1, nombre: 'Cancha Norte', tipo: 'futbol', precio: 15000 },
-    { id: 2, nombre: 'Cancha Sur', tipo: 'futbol', precio: 12000 },
-    { id: 3, nombre: 'Cancha Central', tipo: 'tenis', precio: 10000 }
-  ]);
+export class Canchas implements OnInit {
+  private servicio = inject(CanchasService);
+
+  canchas = signal<Cancha[]>([]);
+  error = signal('');
+  cargando = signal(false);
 
   totalCanchas = computed(() => this.canchas().length);
 
+  ngOnInit(): void {
+    this.cargarCanchas();
+  }
+
+  cargarCanchas(): void {
+    this.cargando.set(true);
+    this.error.set('');
+
+    this.servicio.obtenerCanchas().subscribe({
+      next: datos => {
+        this.canchas.set(datos);
+        this.cargando.set(false);
+      },
+      error: () => {
+        this.error.set('No se pudieron cargar las canchas.');
+        this.cargando.set(false);
+      }
+    });
+  }
+
   eliminarCancha(id: number): void {
-    this.canchas.update(lista =>
-      lista.filter(cancha => cancha.id !== id)
-    );
+    this.error.set('');
+
+    this.servicio.eliminarCancha(id).subscribe({
+      next: () => {
+        this.cargarCanchas();
+      },
+      error: () => {
+        this.error.set('No se pudo eliminar la cancha.');
+      }
+    });
   }
 }

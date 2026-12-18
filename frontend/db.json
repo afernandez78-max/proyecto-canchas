@@ -1,0 +1,22 @@
+{
+  "canchas": [
+    {
+      "id": 1,
+      "nombre": "Cancha Norte",
+      "tipo": "futbol",
+      "precio": 15000
+    },
+    {
+      "id": 2,
+      "nombre": "Cancha Sur",
+      "tipo": "futbol",
+      "precio": 12000
+    },
+    {
+      "id": 3,
+      "nombre": "Cancha Central",
+      "tipo": "tenis",
+      "precio": 10000
+    }
+  ]
+}
