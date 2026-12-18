@@ -1,0 +1,16 @@
+.contenedor {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+.contenedor h1 {
+  text-align: center;
+  color: #174b6b;
+}
+
+.listado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}

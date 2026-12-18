@@ -1,0 +1,17 @@
+.tarjeta.tenis {
+  border-top: 4px solid #3178a3;
+}
+
+.tarjeta button {
+  background-color: #b53a3a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.tarjeta button:hover {
+  background-color: #922b2b;
+}
