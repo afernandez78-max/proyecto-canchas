@@ -1,43 +1,52 @@
-<h1>Registrar cancha</h1>
+<h1>{{ modoEdicion() ? 'Editar cancha' : 'Registrar cancha' }}</h1>
 
-<form [formGroup]="formulario" (ngSubmit)="guardar()">
+@if (cargando()) {
+  <p>Cargando información...</p>
+}
 
-  <div>
-    <label for="nombre">Nombre de la cancha</label>
-    <input id="nombre" type="text" formControlName="nombre">
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
 
-    @if (formulario.controls.nombre.touched &&
-         formulario.controls.nombre.invalid) {
-      <p class="error">El nombre es obligatorio.</p>
-    }
-  </div>
+@if (!cargando() && !cargaFallida()) {
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
 
-  <div>
-    <label for="tipo">Tipo de cancha</label>
-    <select id="tipo" formControlName="tipo">
-      <option value="futbol">Fútbol</option>
-      <option value="tenis">Tenis</option>
-    </select>
-  </div>
+    <div>
+      <label for="nombre">Nombre de la cancha</label>
+      <input id="nombre" type="text" formControlName="nombre">
 
-  <div>
-    <label for="precio">Precio en colones</label>
-    <input id="precio" type="number" formControlName="precio">
+      @if (formulario.controls.nombre.touched &&
+           formulario.controls.nombre.invalid) {
+        <p class="error">El nombre es obligatorio.</p>
+      }
+    </div>
 
-    @if (formulario.controls.precio.touched &&
-         formulario.controls.precio.invalid) {
-      <p class="error">El precio debe ser mayor que cero.</p>
-    }
-  </div>
+    <div>
+      <label for="tipo">Tipo de cancha</label>
+      <select id="tipo" formControlName="tipo">
+        <option value="futbol">Fútbol</option>
+        <option value="tenis">Tenis</option>
+      </select>
+    </div>
 
-  @if (error()) {
-    <p class="error">{{ error() }}</p>
-  }
+    <div>
+      <label for="precio">Precio en colones</label>
+      <input id="precio" type="number" formControlName="precio">
 
-  <button type="submit" [disabled]="guardando()">
-    {{ guardando() ? 'Guardando...' : 'Guardar cancha' }}
-  </button>
+      @if (formulario.controls.precio.touched &&
+           formulario.controls.precio.invalid) {
+        <p class="error">El precio debe ser mayor que cero.</p>
+      }
+    </div>
 
-  <a routerLink="/canchas">Cancelar</a>
+    <button type="submit" [disabled]="guardando()">
+      {{ guardando() ? 'Guardando...' :
+         modoEdicion() ? 'Guardar cambios' : 'Guardar cancha' }}
+    </button>
 
-</form>
+    <a routerLink="/canchas">Cancelar</a>
+
+  </form>
+} @else {
+  <a routerLink="/canchas">Volver al listado</a>
+}

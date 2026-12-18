@@ -10,6 +10,10 @@
     <p><strong>Identificador:</strong> {{ datos.id }}</p>
     <p><strong>Tipo:</strong> {{ datos.tipo }}</p>
     <p><strong>Precio:</strong> ₡{{ datos.precio }}</p>
+
+    <a [routerLink]="['/canchas', datos.id, 'editar']">
+      Editar cancha
+    </a>
   </div>
 }
 

@@ -19,6 +19,12 @@ export const routes: Routes = [
       import('./cancha-formulario/cancha-formulario')
         .then(m => m.CanchaFormulario)
   },
+  {
+  path: 'canchas/:id/editar',
+  loadComponent: () =>
+    import('./cancha-formulario/cancha-formulario')
+      .then(m => m.CanchaFormulario)
+},
   { path: 'canchas/:id', component: CanchaDetalle },
   { path: '**', component: NoEncontrado }
 ];
