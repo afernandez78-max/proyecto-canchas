@@ -19,7 +19,7 @@ export class Inicio {
 
   // Registro de ejemplo utilizando la interfaz Cancha
   canchaEjemplo: Cancha = {
-    id: 1,
+    _id: '6b31d15f385de12d3ef0014e',
     nombre: 'Cancha Norte',
     tipo: 'futbol',
     precio: 15000

@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1, h2 {
+  color: #164761;
+}
+
+.detalle {
+  background: #eaf5fc;
+  border: 1px solid #c5deed;
+  padding: 25px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+a {
+  color: #164761;
+}
+
+.error {
+  color: #ad3030;
+}

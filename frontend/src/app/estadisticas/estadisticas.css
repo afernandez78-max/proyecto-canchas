@@ -1,0 +1,50 @@
+.contenedor {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #164761;
+}
+
+.total {
+  background: #164761;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.total strong {
+  font-size: 36px;
+}
+
+.indicador {
+  background: #eaf5fc;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.indicador h3 {
+  color: #164761;
+  text-transform: capitalize;
+}
+
+.barra {
+  background: #c5deed;
+  height: 25px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progreso {
+  background: #287ca5;
+  height: 100%;
+}
+
+.error {
+  color: #ad3030;
+}

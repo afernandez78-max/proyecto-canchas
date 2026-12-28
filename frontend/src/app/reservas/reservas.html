@@ -1,0 +1,70 @@
+<section class="contenedor">
+  <h1>Listado de reservas</h1>
+
+  <a class="nuevo" routerLink="/reservas/nueva">
+    Registrar reserva
+  </a>
+
+  <div class="filtro">
+    <label for="estado">Filtrar por estado: </label>
+
+    <select id="estado" #filtro
+            (change)="filtrar(filtro.value)">
+      <option value="">Todas</option>
+      <option value="confirmada">Confirmadas</option>
+      <option value="pendiente">Pendientes</option>
+      <option value="cancelada">Canceladas</option>
+    </select>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p>Cargando reservas...</p>
+  } @else {
+    <p>Total de reservas: {{ total() }}</p>
+
+    <div class="listado">
+      @for (reserva of reservas(); track reserva._id) {
+        <article class="tarjeta">
+          <h2>{{ reserva.canchaId.nombre }}</h2>
+
+          <p>Cliente: {{ reserva.clienteId.nombre }}</p>
+          <p>Fecha: {{ reserva.fecha }}</p>
+          <p>Hora: {{ reserva.hora }}</p>
+
+          @switch (reserva.estado) {
+            @case ('confirmada') {
+              <p class="confirmada">Confirmada</p>
+            }
+            @case ('pendiente') {
+              <p class="pendiente">Pendiente</p>
+            }
+            @case ('cancelada') {
+              <p class="cancelada">Cancelada</p>
+            }
+          }
+
+          <a [routerLink]="['/reservas', reserva._id]">
+            Ver detalle
+          </a>
+
+          <a [routerLink]="['/reservas', reserva._id, 'editar']">
+            Editar
+          </a>
+
+          <button type="button"
+                  (click)="eliminar(reserva._id)">
+            Eliminar
+          </button>
+        </article>
+      } @empty {
+        @if (!error()) {
+          <p>No hay reservas registradas.</p>
+        }
+      }
+    </div>
+  }
+</section>

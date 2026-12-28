@@ -1,0 +1,28 @@
+<h1>Detalle de la reserva</h1>
+
+@if (cargando()) {
+  <p>Cargando informacion...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (reserva(); as datos) {
+  <section class="detalle">
+    <h2>{{ datos.canchaId.nombre }}</h2>
+
+    <p><strong>Cliente:</strong> {{ datos.clienteId.nombre }}</p>
+    <p><strong>Telefono:</strong> {{ datos.clienteId.telefono }}</p>
+    <p><strong>Fecha:</strong> {{ datos.fecha }}</p>
+    <p><strong>Hora:</strong> {{ datos.hora }}</p>
+    <p><strong>Estado:</strong> {{ datos.estado }}</p>
+
+    <p>
+      <strong>Precio por hora:</strong>
+      {{ datos.canchaId.precio | currency:'CRC':'symbol':'1.0-0' }}
+    </p>
+
+    <a [routerLink]="['/reservas', datos._id, 'editar']">
+      Editar reserva
+    </a>
+  </section>
+}
+
+<a routerLink="/reservas">Volver al listado</a>

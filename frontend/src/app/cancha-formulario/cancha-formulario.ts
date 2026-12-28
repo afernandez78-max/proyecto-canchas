@@ -34,7 +34,7 @@ export class CanchaFormulario implements OnInit {
       this.modoEdicion.set(true);
       this.cargando.set(true);
 
-      this.servicio.obtenerCancha(Number(this.id())).subscribe({
+      this.servicio.obtenerCancha(this.id()!).subscribe({
         next: datos => {
           this.formulario.patchValue(datos);
           this.cargando.set(false);
@@ -65,7 +65,7 @@ export class CanchaFormulario implements OnInit {
 
     const solicitud = this.modoEdicion()
       ? this.servicio.actualizarCancha({
-          id: Number(this.id()),
+          _id: this.id()!,
           ...datos
         })
       : this.servicio.agregarCancha(datos);

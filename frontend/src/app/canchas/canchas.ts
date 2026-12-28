@@ -38,8 +38,11 @@ export class Canchas implements OnInit {
     });
   }
 
-  eliminarCancha(id: number): void {
+  eliminarCancha(id: string): void {
     this.error.set('');
+    if (!confirm('¿Desea eliminar esta cancha?')) {
+  return;
+  }
 
     this.servicio.eliminarCancha(id).subscribe({
       next: () => {

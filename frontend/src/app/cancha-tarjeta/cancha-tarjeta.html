@@ -9,11 +9,11 @@
     {{ cancha().precio | currency:'CRC':'symbol':'1.0-0' }}
   </p>
 
-  <a [routerLink]="['/canchas', cancha().id]">
+  <a [routerLink]="['/canchas', cancha()._id]">
     Ver detalle
   </a>
 
-  <button type="button" (click)="eliminar.emit(cancha().id)">
+  <button type="button" (click)="eliminar.emit(cancha()._id)">
     Eliminar
   </button>
 

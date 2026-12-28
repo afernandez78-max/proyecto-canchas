@@ -1,0 +1,75 @@
+.contenedor {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #164761;
+  text-align: center;
+}
+
+.filtro {
+  margin: 25px 0;
+}
+
+select {
+  padding: 8px;
+  border: 1px solid #164761;
+  border-radius: 4px;
+}
+
+.listado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background: #f2f8fc;
+  border: 1px solid #c5deed;
+  border-top: 4px solid #287ca5;
+  padding: 18px;
+  border-radius: 5px;
+}
+
+h2 {
+  color: #164761;
+}
+
+.nuevo {
+  background: #164761;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.tarjeta a {
+  margin-right: 10px;
+  color: #164761;
+}
+
+button {
+  background: #ad3030;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.confirmada {
+  color: green;
+  font-weight: bold;
+}
+
+.pendiente {
+  color: #986600;
+  font-weight: bold;
+}
+
+.cancelada, .error {
+  color: #ad3030;
+  font-weight: bold;
+}

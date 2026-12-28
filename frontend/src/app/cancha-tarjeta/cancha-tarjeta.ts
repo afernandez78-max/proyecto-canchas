@@ -12,5 +12,5 @@ import { TipoDeportePipe } from '../pipes/tipo-deporte-pipe';
 })
 export class CanchaTarjeta {
   cancha = input.required<Cancha>();
-  eliminar = output<number>();
+  eliminar = output<string>();
 }

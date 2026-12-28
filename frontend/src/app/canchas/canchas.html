@@ -15,7 +15,7 @@
     }
 
     <div class="listado">
-      @for (cancha of canchas(); track cancha.id) {
+      @for (cancha of canchas(); track cancha._id) {
         <app-cancha-tarjeta
           [cancha]="cancha"
           (eliminar)="eliminarCancha($event)">

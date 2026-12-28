@@ -1,0 +1,73 @@
+<h1>{{ id() ? 'Editar reserva' : 'Registrar reserva' }}</h1>
+
+@if (cargando()) {
+  <p>Cargando informacion...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (!cargando() && !cargaFallida()) {
+  @if (clientes().length === 0 || canchas().length === 0) {
+    <p>No hay clientes o canchas disponibles.</p>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+      <div>
+        <label for="cliente">Cliente</label>
+        <select id="cliente" formControlName="clienteId">
+          <option value="">Seleccione un cliente</option>
+
+          @for (cliente of clientes(); track cliente._id) {
+            <option [value]="cliente._id">
+              {{ cliente.nombre }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="cancha">Cancha</label>
+        <select id="cancha" formControlName="canchaId">
+          <option value="">Seleccione una cancha</option>
+
+          @for (cancha of canchas(); track cancha._id) {
+            <option [value]="cancha._id">
+              {{ cancha.nombre }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" formControlName="fecha">
+      </div>
+
+      <div>
+        <label for="hora">Hora</label>
+        <input id="hora" type="time" formControlName="hora">
+      </div>
+
+      <div>
+        <label for="estado">Estado</label>
+        <select id="estado" formControlName="estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="confirmada">Confirmada</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+
+      @if (formulario.invalid && formulario.touched) {
+        <p class="error">Complete todos los campos obligatorios.</p>
+      }
+
+      <button type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar reserva' }}
+      </button>
+
+      <a routerLink="/reservas">Cancelar</a>
+    </form>
+  }
+}

@@ -19,4 +19,20 @@
      routerLinkActive="activo">
     Registrar cancha
   </a>
+
+  <a routerLink="/reservas"
+     routerLinkActive="activo"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Reservas
+  </a>
+
+  <a routerLink="/reservas/nueva"
+     routerLinkActive="activo">
+    Registrar reserva
+  </a>
+
+  <a routerLink="/estadisticas"
+     routerLinkActive="activo">
+    Estadisticas
+  </a>
 </nav>

@@ -18,7 +18,7 @@ export class CanchaDetalle implements OnInit {
   error = signal('');
 
   ngOnInit(): void {
-    this.servicio.obtenerCancha(Number(this.id())).subscribe({
+    this.servicio.obtenerCancha(this.id()).subscribe({
       next: datos => {
         this.cancha.set(datos);
         this.cargando.set(false);

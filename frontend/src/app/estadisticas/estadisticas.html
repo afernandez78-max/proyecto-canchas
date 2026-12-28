@@ -1,0 +1,28 @@
+<section class="contenedor">
+  <h1>Estadisticas de reservas</h1>
+
+  @if (cargando()) {
+    <p>Cargando estadisticas...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="total">
+      <h2>Total de reservas</h2>
+      <strong>{{ total() }}</strong>
+    </div>
+
+    @for (item of resumen(); track item._id) {
+      <div class="indicador">
+        <h3>{{ item._id }}: {{ item.total }}</h3>
+
+        <div class="barra">
+          <div class="progreso"
+               [style.width.%]="porcentaje(item.total)">
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p>No hay reservas para generar estadisticas.</p>
+    }
+  }
+</section>

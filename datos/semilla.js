@@ -1,39 +1,72 @@
-db = db.getSiblingDB("reservas_canchas");
+const mongoose = require('../backend/node_modules/mongoose');
+const path = require('path');
 
-db.canchas.insertMany([
-  { _id: 1, nombre: "Cancha Norte", tipo: "futbol", precio: 15000 },
-  { _id: 2, nombre: "Cancha Sur", tipo: "futbol", precio: 12000 },
-  { _id: 3, nombre: "Cancha Central", tipo: "tenis", precio: 10000 },
-  { _id: 4, nombre: "Cancha Este", tipo: "tenis", precio: 18000 },
-  { _id: 5, nombre: "Cancha Oeste", tipo: "futbol", precio: 14000 }
-]);
+require('../backend/node_modules/dotenv').config({
+    path: path.join(__dirname, '../backend/.env')
+});
 
-db.clientes.insertMany([
-  { _id: 1, nombre: "Carlos Mora", telefono: "88881111" },
-  { _id: 2, nombre: "Maria Lopez", telefono: "88882222" },
-  { _id: 3, nombre: "Jose Vargas", telefono: "88883333" },
-  { _id: 4, nombre: "Ana Rodriguez", telefono: "88884444" },
-  { _id: 5, nombre: "Luis Castro", telefono: "88885555" }
-]);
+const Cancha = require('../backend/models/Cancha');
+const Cliente = require('../backend/models/Cliente');
+const Reserva = require('../backend/models/Reserva');
 
-db.reservas.insertMany([
-  { _id: 1, clienteId: 1, canchaId: 1, fecha: "2026-12-20", hora: "10:00", estado: "confirmada" },
-  { _id: 2, clienteId: 2, canchaId: 2, fecha: "2026-12-20", hora: "11:00", estado: "confirmada" },
-  { _id: 3, clienteId: 3, canchaId: 3, fecha: "2026-12-21", hora: "14:00", estado: "confirmada" },
-  { _id: 4, clienteId: 4, canchaId: 4, fecha: "2026-12-22", hora: "15:00", estado: "confirmada" },
-  { _id: 5, clienteId: 5, canchaId: 5, fecha: "2026-12-23", hora: "16:00", estado: "confirmada" }
-]);
+async function cargarDatos() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
 
-db.pagos.insertMany([
-  { _id: 1, reservaId: 1, monto: 15000 },
-  { _id: 2, reservaId: 2, monto: 12000 },
-  { _id: 3, reservaId: 3, monto: 10000 },
-  { _id: 4, reservaId: 4, monto: 18000 },
-  { _id: 5, reservaId: 5, monto: 14000 }
-]);
+        await Reserva.deleteMany({});
+        await Cancha.deleteMany({});
+        await Cliente.deleteMany({});
 
-print("Datos registrados correctamente");
-print("Canchas: " + db.canchas.countDocuments());
-print("Clientes: " + db.clientes.countDocuments());
-print("Reservas: " + db.reservas.countDocuments());
-print("Pagos: " + db.pagos.countDocuments());
+        const canchas = await Cancha.insertMany([
+            { nombre: 'Cancha Norte', tipo: 'futbol', precio: 15000 },
+            { nombre: 'Cancha Sur', tipo: 'futbol', precio: 12000 },
+            { nombre: 'Cancha Central', tipo: 'tenis', precio: 10000 },
+            { nombre: 'Cancha Este', tipo: 'tenis', precio: 18000 },
+            { nombre: 'Cancha Oeste', tipo: 'futbol', precio: 14000 },
+            { nombre: 'Cancha Olimpica', tipo: 'futbol', precio: 20000 },
+            { nombre: 'Cancha Verde', tipo: 'futbol', precio: 13000 },
+            { nombre: 'Cancha Azul', tipo: 'tenis', precio: 11000 },
+            { nombre: 'Cancha Principal', tipo: 'futbol', precio: 25000 },
+            { nombre: 'Cancha Recreativa', tipo: 'tenis', precio: 8000 }
+        ]);
+
+        const clientes = await Cliente.insertMany([
+            { nombre: 'Carlos Mora', telefono: '88881111' },
+            { nombre: 'Maria Lopez', telefono: '88882222' },
+            { nombre: 'Jose Vargas', telefono: '88883333' },
+            { nombre: 'Ana Rodriguez', telefono: '88884444' },
+            { nombre: 'Luis Castro', telefono: '88885555' },
+            { nombre: 'Daniel Rojas', telefono: '88886666' },
+            { nombre: 'Laura Jimenez', telefono: '88887777' },
+            { nombre: 'Pedro Solano', telefono: '88889999' },
+            { nombre: 'Sofia Ramirez', telefono: '87771111' },
+            { nombre: 'Andres Sanchez', telefono: '87772222' }
+        ]);
+
+        await Reserva.insertMany([
+            { clienteId: clientes[0]._id, canchaId: canchas[0]._id, fecha: '2026-12-28', hora: '10:00', estado: 'confirmada' },
+            { clienteId: clientes[1]._id, canchaId: canchas[1]._id, fecha: '2026-12-28', hora: '11:00', estado: 'confirmada' },
+            { clienteId: clientes[2]._id, canchaId: canchas[2]._id, fecha: '2026-12-29', hora: '14:00', estado: 'pendiente' },
+            { clienteId: clientes[3]._id, canchaId: canchas[3]._id, fecha: '2026-12-29', hora: '15:00', estado: 'confirmada' },
+            { clienteId: clientes[4]._id, canchaId: canchas[4]._id, fecha: '2026-12-30', hora: '16:00', estado: 'cancelada' },
+            { clienteId: clientes[5]._id, canchaId: canchas[5]._id, fecha: '2026-12-30', hora: '08:00', estado: 'pendiente' },
+            { clienteId: clientes[6]._id, canchaId: canchas[6]._id, fecha: '2026-12-31', hora: '18:00', estado: 'confirmada' },
+            { clienteId: clientes[7]._id, canchaId: canchas[7]._id, fecha: '2026-12-31', hora: '09:00', estado: 'cancelada' },
+            { clienteId: clientes[8]._id, canchaId: canchas[8]._id, fecha: '2027-01-02', hora: '20:00', estado: 'confirmada' },
+            { clienteId: clientes[0]._id, canchaId: canchas[0]._id, fecha: '2027-01-03', hora: '07:00', estado: 'pendiente' }
+        ]);
+
+        console.log('Datos registrados correctamente');
+        console.log('Canchas:', await Cancha.countDocuments());
+        console.log('Clientes:', await Cliente.countDocuments());
+        console.log('Reservas:', await Reserva.countDocuments());
+
+    } catch (error) {
+        console.error(error.message);
+        process.exitCode = 1;
+    } finally {
+        await mongoose.disconnect();
+    }
+}
+
+cargarDatos();

@@ -7,11 +7,11 @@
 } @else if (cancha(); as datos) {
   <div class="detalle">
     <h2>{{ datos.nombre }}</h2>
-    <p><strong>Identificador:</strong> {{ datos.id }}</p>
+    <p><strong>Identificador:</strong> {{ datos._id }}</p>
     <p><strong>Tipo:</strong> {{ datos.tipo }}</p>
     <p><strong>Precio:</strong> ₡{{ datos.precio }}</p>
 
-    <a [routerLink]="['/canchas', datos.id, 'editar']">
+    <a [routerLink]="['/canchas', datos._id, 'editar']">
       Editar cancha
     </a>
   </div>
