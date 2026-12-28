@@ -7,3 +7,7 @@ dist/
 
 # Archivos temporales de Angular
 .angular/
+node_modules/
+.env
+dist/
+.angular/
