@@ -1,82 +1,75 @@
-# Modelo de datos MongoDB
+# Modelo de datos
 
-## Sistema de Reservas de Canchas Deportivas
+## Sistema de Reservas de Canchas
 
-El sistema utiliza cuatro colecciones para almacenar la información
-de las canchas, los clientes, las reservas y los pagos.
+El sistema utiliza MongoDB como base de datos no relacional y Mongoose para definir los esquemas, las validaciones y las relaciones entre las colecciones.
 
-## 1. Colección canchas
+## 1. Coleccion Canchas
 
-Almacena la información de las canchas disponibles para alquilar.
+| Campo     | Tipo     | Validacion                  |
+| --------- | -------- | --------------------------- |
+| \_id      | ObjectId | Identificador automatico    |
+| nombre    | String   | Obligatorio, trim           |
+| tipo      | String   | Obligatorio, futbol o tenis |
+| precio    | Number   | Obligatorio, minimo 0       |
+| createdAt | Date     | Automatico                  |
+| updatedAt | Date     | Automatico                  |
 
-Ejemplo de documento:
+## 2. Coleccion Clientes
 
-```json
-{
-  "_id": 1,
-  "nombre": "Cancha Norte",
-  "tipo": "futbol",
-  "precio": 15000
-}
-```
+| Campo     | Tipo     | Validacion               |
+| --------- | -------- | ------------------------ |
+| \_id      | ObjectId | Identificador automatico |
+| nombre    | String   | Obligatorio, trim        |
+| telefono  | String   | Obligatorio, trim        |
+| createdAt | Date     | Automatico               |
+| updatedAt | Date     | Automatico               |
 
-## 2. Colección clientes
+## 3. Coleccion Reservas
 
-Almacena la información de los clientes que realizan reservas.
+| Campo     | Tipo     | Validacion                        |
+| --------- | -------- | --------------------------------- |
+| \_id      | ObjectId | Identificador automatico          |
+| clienteId | ObjectId | Obligatorio, referencia a Cliente |
+| canchaId  | ObjectId | Obligatorio, referencia a Cancha  |
+| fecha     | String   | Obligatorio                       |
+| hora      | String   | Obligatorio                       |
+| estado    | String   | pendiente, confirmada o cancelada |
+| createdAt | Date     | Automatico                        |
+| updatedAt | Date     | Automatico                        |
 
-Ejemplo de documento:
+## 4. Relaciones
 
-```json
-{
-  "_id": 1,
-  "nombre": "Carlos Mora",
-  "telefono": "88881111"
-}
-```
+- Un cliente puede realizar varias reservas.
+- Una cancha puede estar asociada a varias reservas.
+- Cada reserva pertenece a un cliente y a una cancha.
 
-## 3. Colección reservas
+## 5. Justificacion del modelo
 
-Almacena las reservas realizadas por los clientes.
+Se utilizan referencias mediante ObjectId porque los clientes y las canchas pueden estar relacionados con diferentes reservas.
 
-Ejemplo de documento:
+Esta estructura evita duplicar informacion y permite actualizar los datos de una cancha sin modificar individualmente todas sus reservas.
 
-```json
-{
-  "_id": 1,
-  "clienteId": 1,
-  "canchaId": 1,
-  "fecha": "2026-12-20",
-  "hora": "10:00",
-  "estado": "confirmada"
-}
-```
+Mongoose permite recuperar la informacion relacionada mediante populate.
 
-## 4. Colección pagos
+## 6. Integridad de los datos
 
-Almacena los pagos asociados a las reservas.
+El backend valida que los clientes y las canchas existan antes de registrar una reserva.
 
-Ejemplo de documento:
+No se permite eliminar una cancha que tenga reservas asociadas.
 
-```json
-{
-  "_id": 1,
-  "reservaId": 1,
-  "monto": 15000
-}
-```
+Los esquemas incluyen validaciones de campos obligatorios, tipos de datos y valores permitidos.
 
-## Relaciones entre colecciones
+## 7. Datos de semilla
 
-| Colecciones         | Tipo de relación | Justificación                                                                |
-| ------------------- | ---------------- | ---------------------------------------------------------------------------- |
-| Clientes y reservas | Referencia       | Un cliente puede realizar varias reservas sin duplicar sus datos personales. |
-| Canchas y reservas  | Referencia       | Una cancha puede estar asociada a diferentes reservas en distintos horarios. |
-| Reservas y pagos    | Referencia       | Permite consultar y administrar los pagos de manera independiente.           |
+El archivo datos/semilla.js permite cargar:
 
-## Justificación del modelo
+- 10 canchas.
+- 10 clientes.
+- 10 reservas.
 
-Se utilizan referencias entre las colecciones para evitar la
-duplicación de información y facilitar la actualización de los datos.
+Se incluyen reservas confirmadas, pendientes y canceladas, clientes con varias reservas y canchas sin reservas.
 
-Cada colección cuenta con un identificador único que permite
-relacionar los documentos correspondientes.
+## 8. Estadisticas
+
+El sistema utiliza una agregacion de MongoDB mediante $group para contabilizar las reservas segun su estado.
